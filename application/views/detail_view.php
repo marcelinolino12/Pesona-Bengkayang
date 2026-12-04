@@ -22,51 +22,68 @@
     </style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <style id="mobile-responsive-override">
-/* Hanya aktif di layar HP (<= 768px), tampilan Laptop tetap 100% sama */
+/* Khusus layar HP & Tablet (<= 768px), tampilan Laptop/Desktop 100% TETAP SAMA */
 @media only screen and (max-width: 768px) {
   html, body {
-    padding: 0 !important;
-    margin: 0 !important;
     width: 100% !important;
+    max-width: 100vw !important;
     overflow-x: hidden !important;
-  }
-  /* Hilangkan ruang kosong kiri-kanan agar kotak utama penuh memenuhi layar HP */
-  body > div, .main-wrapper, .container, .card-container, .page-wrapper, main, section {
-    width: 100% !important;
-    max-width: 100% !important;
     margin: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
+    padding: 0 !important;
   }
-  /* Kecilkan hiasan awan/matahari di atas atau rapatkan jarak atasnya */
-  body {
-    padding-top: 12px !important;
-    padding-left: 10px !important;
-    padding-right: 10px !important;
-  }
-  /* Buat kotak kartu hijau & isi menjadi lebar dan lega di HP */
-  div[style*="max-width"], div[class*="container"], div[class*="wrapper"], div[class*="box"] {
-    width: 100% !important;
+  *, *::before, *::after {
+    box-sizing: border-box !important;
     max-width: 100% !important;
+  }
+  /* Kurangi padding berlapis-lapis pada pembungkus luar agar area konten HP lega */
+  body > div, main, section, .container, .wrapper, .main-content, .page-container {
+    width: 100% !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
-    padding-left: 14px !important;
-    padding-right: 14px !important;
-    border-radius: 16px !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
   }
-  /* Rapikan kartu kategori wisata (ikon di kiri, judul & deskripsi sejajar di kanan) */
-  .card, .destinasi-card, .wisata-card, .kategori-card, a[class*="card"] {
+  /* Perbaiki kotak Pemandu Petualangan (Maskot Enggang) agar maskot di atas & teks penuh di bawah */
+  div[style*="display: flex"], div[style*="display:flex"], .flex, .d-flex, .row {
+    flex-wrap: wrap !important;
+  }
+  /* Pastikan blok teks di samping maskot / ikon mengambil lebar 100% dan tidak terpotong */
+  div[style*="display: flex"] > div,
+  div[style*="display:flex"] > div,
+  .mascot-box, .guide-box, .dialog-box, .speech-bubble {
     width: 100% !important;
-    max-width: 100% !important;
-    padding: 16px !important;
-    margin: 0 0 12px 0 !important;
-    box-sizing: border-box !important;
+    min-width: 0 !important;
+    flex: 1 1 100% !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
   }
-  /* Ukuran judul & teks yang pas untuk layar HP */
-  h1 { font-size: 1.4rem !important; line-height: 1.3 !important; }
-  h2 { font-size: 1.2rem !important; line-height: 1.3 !important; }
-  h3 { font-size: 1.1rem !important; }
-  p { font-size: 0.9rem !important; line-height: 1.45 !important; }
+  /* Perbaiki tombol bulat 'Tulis Ulasan' & 'Keluar Kuis' agar tidak terpotong di tepi kanan */
+  button, .btn, a[class*="btn"] {
+    max-width: 100% !important;
+    white-space: normal !important;
+    height: auto !important;
+  }
+  /* Rapikan area rating & tombol Tulis Ulasan agar tersusun rapi */
+  .rating-box, .review-header, .ulasan-header, .quiz-header-stats {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 12px !important;
+  }
+  /* Ubah semua grid multi-kolom menjadi 1 kolom penuh di HP */
+  div[style*="grid-template-columns"], .grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  /* Sesuaikan ukuran teks agar proporsional di layar HP */
+  h1 { font-size: 1.35rem !important; line-height: 1.3 !important; }
+  h2 { font-size: 1.15rem !important; line-height: 1.3 !important; }
+  h3 { font-size: 1.05rem !important; }
+  p, span, div { word-break: break-word !important; }
 }
 </style>
 </head>
