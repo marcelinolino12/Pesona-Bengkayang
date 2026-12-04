@@ -181,5 +181,42 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 	<p class="footer">Page rendered in <strong>{elapsed_time}</strong> seconds. <?php echo  (ENVIRONMENT === 'development') ?  'CodeIgniter Version <strong>' . CI_VERSION . '</strong>' : '' ?></p>
 </div>
 
+<script id="mobile-tips-fix">
+(function() {
+  function rapikanTipsHP() {
+    if (window.innerWidth > 768) return; // Laptop/Desktop 100% tidak diubah
+    document.querySelectorAll('div, p, span').forEach(function(el) {
+      if (el.children.length <= 2 && el.textContent && el.textContent.indexOf('Tips: Klik matahari') !== -1) {
+        el.style.setProperty('position', 'relative', 'important');
+        el.style.setProperty('bottom', 'auto', 'important');
+        el.style.setProperty('top', 'auto', 'important');
+        el.style.setProperty('left', 'auto', 'important');
+        el.style.setProperty('right', 'auto', 'important');
+        el.style.setProperty('transform', 'none', 'important');
+        el.style.setProperty('display', 'block', 'important');
+        el.style.setProperty('width', '92%', 'important');
+        el.style.setProperty('max-width', '92%', 'important');
+        el.style.setProperty('margin', '16px auto 6px auto', 'important');
+        el.style.setProperty('padding', '10px 14px', 'important');
+        el.style.setProperty('font-size', '12px', 'important');
+        el.style.setProperty('line-height', '1.4', 'important');
+        el.style.setProperty('text-align', 'center', 'important');
+        el.style.setProperty('z-index', '5', 'important');
+        if (el.parentElement) {
+          el.parentElement.appendChild(el);
+          el.parentElement.style.setProperty('height', 'auto', 'important');
+          el.parentElement.style.setProperty('padding-bottom', '16px', 'important');
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', rapikanTipsHP);
+  } else {
+    rapikanTipsHP();
+  }
+  window.addEventListener('resize', rapikanTipsHP);
+})();
+</script>
 </body>
 </html>
