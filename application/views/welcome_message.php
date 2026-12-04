@@ -75,7 +75,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 		box-shadow: 0 0 8px #D0D0D0;
 	}
 	</style>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style id="mobile-responsive-override">
 /* Khusus layar HP & Tablet (<= 768px), tampilan Laptop/Desktop 100% TETAP SAMA */
 @media only screen and (max-width: 768px) {
@@ -84,7 +84,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     max-width: 100vw !important;
     overflow-x: hidden !important;
     margin: 0 !important;
-    padding: 0 0 90px 0 !important; /* Memberi ruang kosong di paling bawah agar tombol tidak tertutup kotak Tips */
+    padding: 0 !important;
   }
   *, *::before, *::after {
     box-sizing: border-box !important;
@@ -97,21 +97,23 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     padding-left: 8px !important;
     padding-right: 8px !important;
   }
-  /* Beri jarak bawah ekstra pada kontainer simulasi agar tombol Mulai Petualangan tidak tertimpa kotak Tips */
-  #simulasi-container, .simulasi-container, .game-container, form, .card-body {
-    padding-bottom: 30px !important;
-  }
-  /* Perkecil dan rapikan kotak melayang 'Tips' di bagian bawah layar HP */
-  div[style*="position: fixed"], div[style*="position:fixed"], .floating-tip, .tips-box, #tips-banner {
-    font-size: 11.5px !important;
-    line-height: 1.3 !important;
-    padding: 8px 12px !important;
-    bottom: 8px !important;
-    width: 92% !important;
-    left: 4% !important;
-    right: 4% !important;
+  /* Ubah kotak Tips melayang agar menjadi blok normal di bawah tombol sehingga tidak menimpa tombol apapun */
+  div[style*="position: absolute"][style*="bottom"],
+  div[style*="position:absolute"][style*="bottom"],
+  div[style*="position: fixed"][style*="bottom"],
+  div[style*="position:fixed"][style*="bottom"],
+  .floating-tip, .tips-box, #tips-banner {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    margin: 14px auto 0 auto !important;
+    width: 100% !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    padding: 10px 14px !important;
     border-radius: 12px !important;
-    z-index: 999 !important;
   }
   div[style*="display: flex"], div[style*="display:flex"], .flex, .d-flex, .row {
     flex-wrap: wrap !important;
