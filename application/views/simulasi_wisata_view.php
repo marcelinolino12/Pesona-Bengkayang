@@ -387,7 +387,7 @@
             </div>
 
             <!-- Petunjuk Interaktif di Bagian Bawah Background Simulasi -->
-            <div class="position-absolute bottom-0 start-50 translate-middle-x mb-2 px-3 py-1 rounded-pill bg-dark bg-opacity-75 text-white fw-semibold" style="z-index: 4; font-size: 0.75rem; pointer-events: none;" class="tips-bubble-mobile-fix">
+            <div class="position-absolute bottom-0 start-50 translate-middle-x mb-2 px-3 py-1 rounded-pill bg-dark bg-opacity-75 text-white fw-semibold" style="z-index: 4; font-size: 0.75rem; pointer-events: none;">
                 ✨ Tips: Klik matahari, awan, burung, rumah adat, atau satwa di latar belakang!
             </div>
 
