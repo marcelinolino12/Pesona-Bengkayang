@@ -22,7 +22,7 @@
     </style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style id="mobile-responsive-override">
-/* Khusus layar HP & Tablet (<= 768px), tampilan Laptop/Desktop 100% TETAP SAMA */
+/* Hanya aktif di HP/Tablet (<= 768px). Laptop 100% tidak terpengaruh */
 @media only screen and (max-width: 768px) {
   html, body {
     width: 100% !important;
@@ -31,12 +31,13 @@
     margin: 0 !important;
     padding: 0 !important;
   }
-  *, *::before, *::after {
+  /* Paksa kata tidak dipotong di tengah huruf */
+  * {
     box-sizing: border-box !important;
     word-break: normal !important;
     overflow-wrap: break-word !important;
   }
-  /* Jangan ubah properti display pada section/halaman utama agar navigasi antar menu tetap normal */
+  /* Rapikan pembungkus luar tanpa mengubah properti display (agar tab/halaman tersembunyi tetap tersembunyi) */
   body > div, main, .container, .wrapper, .main-content, .page-container {
     width: 100% !important;
     max-width: 100% !important;
@@ -45,23 +46,23 @@
     padding-left: 10px !important;
     padding-right: 10px !important;
   }
-  /* Susun kartu karakter & kartu kategori menjadi 1 kolom penuh agar teks lega dan tidak terpotong per huruf */
-  .character-grid, .role-grid, .karakter-grid, .destinasi-grid, .kategori-grid,
-  div[style*="grid-template-columns"] {
+  /* Ubah grid 2 kolom / 4 kolom kartu karakter & kategori menjadi 1 kolom penuh di HP */
+  [style*="grid-template-columns"] {
     grid-template-columns: 1fr !important;
     gap: 12px !important;
   }
-  /* Rapikan kotak Pemandu Petualangan (Maskot Enggang) */
-  .mascot-box, .guide-box, .dialog-box, .speech-bubble {
+  /* Rapikan kotak Pemandu Petualangan (Maskot Si Enggang) agar teks penuh & tidak terpotong ke kanan */
+  .mascot-flex-mobile {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .mascot-flex-mobile > div {
     width: 100% !important;
     max-width: 100% !important;
+    flex: none !important;
   }
-  /* Rapikan area rating & tombol ulasan/kuis */
-  .rating-box, .review-header, .ulasan-header, .quiz-header-stats {
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    gap: 10px !important;
-  }
+  /* Tombol penuh dan rapi */
   button, .btn, a[class*="btn"] {
     max-width: 100% !important;
     white-space: normal !important;
@@ -130,8 +131,9 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script id="mobile-tips-fix">
 (function() {
-  function rapikanTipsHP() {
-    if (window.innerWidth > 768) return; // Laptop/Desktop 100% tidak diubah
+  function rapikanLayoutHP() {
+    if (window.innerWidth > 768) return; // Laptop 100% tidak diubah
+    // 1. Rapikan gelembung Tips di bagian paling bawah wadah
     document.querySelectorAll('div, p, span').forEach(function(el) {
       if (el.children.length <= 2 && el.textContent && el.textContent.indexOf('Tips: Klik matahari') !== -1) {
         el.style.setProperty('position', 'relative', 'important');
@@ -155,14 +157,21 @@
           el.parentElement.style.setProperty('padding-bottom', '16px', 'important');
         }
       }
+      // 2. Rapikan kotak Pemandu Petualangan (Si Enggang) agar menumpuk atas-bawah dan teks tidak terpotong
+      if (el.textContent && el.textContent.indexOf('Pemandu Petualangan') !== -1 && el.parentElement) {
+        var flexBox = el.closest('[style*="display: flex"], [style*="display:flex"]');
+        if (flexBox) {
+          flexBox.classList.add('mascot-flex-mobile');
+        }
+      }
     });
   }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', rapikanTipsHP);
+    document.addEventListener('DOMContentLoaded', rapikanLayoutHP);
   } else {
-    rapikanTipsHP();
+    rapikanLayoutHP();
   }
-  window.addEventListener('resize', rapikanTipsHP);
+  window.addEventListener('resize', rapikanLayoutHP);
 })();
 </script>
 </body>
