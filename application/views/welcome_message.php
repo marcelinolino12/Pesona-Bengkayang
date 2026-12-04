@@ -97,23 +97,31 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     padding-left: 8px !important;
     padding-right: 8px !important;
   }
-  /* Ubah kotak Tips melayang agar menjadi blok normal di bawah tombol sehingga tidak menimpa tombol apapun */
-  div[style*="position: absolute"][style*="bottom"],
-  div[style*="position:absolute"][style*="bottom"],
-  div[style*="position: fixed"][style*="bottom"],
-  div[style*="position:fixed"][style*="bottom"],
-  .floating-tip, .tips-box, #tips-banner {
+  /* Paksa gelembung 'Tips: Klik matahari...' menjadi posisi normal (tidak melayang) di bawah konten pada layar HP */
+  .tips-bubble-mobile-fix,
+  .hero-tips, .scene-tips, .bg-tips, .interactive-tips, .tip-badge, .floating-tip, .tips-box {
     position: relative !important;
     bottom: auto !important;
+    top: auto !important;
     left: auto !important;
     right: auto !important;
     transform: none !important;
-    margin: 14px auto 0 auto !important;
-    width: 100% !important;
+    display: block !important;
+    width: 92% !important;
+    max-width: 92% !important;
+    margin: 16px auto 8px auto !important;
+    padding: 10px 14px !important;
     font-size: 12px !important;
     line-height: 1.4 !important;
-    padding: 10px 14px !important;
-    border-radius: 12px !important;
+    text-align: center !important;
+    border-radius: 14px !important;
+    z-index: 5 !important;
+  }
+  /* Beri jarak bawah ekstra pada pembungkus banner/simulasi agar gelembung Tips punya ruang lega */
+  #hero-banner-wrapper, .hero-wrapper, .banner-wrapper, .simulasi-wrapper {
+    height: auto !important;
+    min-height: auto !important;
+    padding-bottom: 18px !important;
   }
   div[style*="display: flex"], div[style*="display:flex"], .flex, .d-flex, .row {
     flex-wrap: wrap !important;
