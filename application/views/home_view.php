@@ -281,13 +281,12 @@
     max-width: 100vw !important;
     overflow-x: hidden !important;
     margin: 0 !important;
-    padding: 0 !important;
+    padding: 0 0 90px 0 !important; /* Memberi ruang kosong di paling bawah agar tombol tidak tertutup kotak Tips */
   }
   *, *::before, *::after {
     box-sizing: border-box !important;
     max-width: 100% !important;
   }
-  /* Kurangi padding berlapis-lapis pada pembungkus luar agar area konten HP lega */
   body > div, main, section, .container, .wrapper, .main-content, .page-container {
     width: 100% !important;
     margin-left: 0 !important;
@@ -295,11 +294,25 @@
     padding-left: 8px !important;
     padding-right: 8px !important;
   }
-  /* Perbaiki kotak Pemandu Petualangan (Maskot Enggang) agar maskot di atas & teks penuh di bawah */
+  /* Beri jarak bawah ekstra pada kontainer simulasi agar tombol Mulai Petualangan tidak tertimpa kotak Tips */
+  #simulasi-container, .simulasi-container, .game-container, form, .card-body {
+    padding-bottom: 30px !important;
+  }
+  /* Perkecil dan rapikan kotak melayang 'Tips' di bagian bawah layar HP */
+  div[style*="position: fixed"], div[style*="position:fixed"], .floating-tip, .tips-box, #tips-banner {
+    font-size: 11.5px !important;
+    line-height: 1.3 !important;
+    padding: 8px 12px !important;
+    bottom: 8px !important;
+    width: 92% !important;
+    left: 4% !important;
+    right: 4% !important;
+    border-radius: 12px !important;
+    z-index: 999 !important;
+  }
   div[style*="display: flex"], div[style*="display:flex"], .flex, .d-flex, .row {
     flex-wrap: wrap !important;
   }
-  /* Pastikan blok teks di samping maskot / ikon mengambil lebar 100% dan tidak terpotong */
   div[style*="display: flex"] > div,
   div[style*="display:flex"] > div,
   .mascot-box, .guide-box, .dialog-box, .speech-bubble {
@@ -310,13 +323,11 @@
     overflow-wrap: break-word !important;
     white-space: normal !important;
   }
-  /* Perbaiki tombol bulat 'Tulis Ulasan' & 'Keluar Kuis' agar tidak terpotong di tepi kanan */
   button, .btn, a[class*="btn"] {
     max-width: 100% !important;
     white-space: normal !important;
     height: auto !important;
   }
-  /* Rapikan area rating & tombol Tulis Ulasan agar tersusun rapi */
   .rating-box, .review-header, .ulasan-header, .quiz-header-stats {
     display: flex !important;
     flex-wrap: wrap !important;
@@ -325,13 +336,11 @@
     gap: 10px !important;
     padding: 12px !important;
   }
-  /* Ubah semua grid multi-kolom menjadi 1 kolom penuh di HP */
   div[style*="grid-template-columns"], .grid {
     display: flex !important;
     flex-direction: column !important;
     gap: 12px !important;
   }
-  /* Sesuaikan ukuran teks agar proporsional di layar HP */
   h1 { font-size: 1.35rem !important; line-height: 1.3 !important; }
   h2 { font-size: 1.15rem !important; line-height: 1.3 !important; }
   h3 { font-size: 1.05rem !important; }
