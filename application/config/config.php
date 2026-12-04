@@ -23,7 +23,10 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | a PHP script and you can easily do that on your own.
 |
 */
-$protocol = (!empty($config['base_url'] = 'http://localhost/bengkayang-wisata/';SERVER["HTTPS"]) && $config['base_url'] = 'http://localhost/bengkayang-wisata/';SERVER["HTTPS"] !== "off" || (isset($config['base_url'] = 'http://localhost/bengkayang-wisata/';SERVER["HTTP_X_FORWARDED_PROTO"]) && $config['base_url'] = 'http://localhost/bengkayang-wisata/';SERVER["HTTP_X_FORWARDED_PROTO"] === "https")) ? "https://" : "http://"; $host = isset($config['base_url'] = 'http://localhost/bengkayang-wisata/';SERVER["HTTP_HOST"]) ? $config['base_url'] = 'http://localhost/bengkayang-wisata/';SERVER["HTTP_HOST"] : "localhost"; $script_dir = str_replace(basename($config['base_url'] = 'http://localhost/bengkayang-wisata/';SERVER["SCRIPT_NAME"]), "", $config['base_url'] = 'http://localhost/bengkayang-wisata/';SERVER["SCRIPT_NAME"]); $config["base_url"] = $protocol . $host . $script_dir;
+$protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') ? 'https://' : 'http://';
+$host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$dir = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\') . '/';
+$config['base_url'] = $protocol . $host . $dir;
 /*
 |--------------------------------------------------------------------------
 | Index File
