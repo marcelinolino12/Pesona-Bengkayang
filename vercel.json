@@ -1,1 +1,1 @@
-{"version":2,"functions":{"api/index.php":{"runtime":"vercel-php@0.7.1","includeFiles":"{system/**,application/**,index.php}"}},"routes":[{"src":"/assets/(.*)","dest":"/assets/$1"},{"src":"/(.*)","dest":"/api/index.php"}]}
+{"version":2,"functions":{"api/index.php":{"runtime":"vercel-php@0.5.4","includeFiles":"{system/**,application/**,index.php}"}},"routes":[{"src":"/assets/(.*)","dest":"/assets/$1"},{"src":"/(.*)","dest":"/api/index.php"}]}
