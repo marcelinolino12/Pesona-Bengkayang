@@ -88,76 +88,43 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   }
   *, *::before, *::after {
     box-sizing: border-box !important;
-    max-width: 100% !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
   }
-  body > div, main, section, .container, .wrapper, .main-content, .page-container {
+  /* Jangan ubah properti display pada section/halaman utama agar navigasi antar menu tetap normal */
+  body > div, main, .container, .wrapper, .main-content, .page-container {
     width: 100% !important;
+    max-width: 100% !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
-    padding-left: 8px !important;
-    padding-right: 8px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
   }
-  /* Paksa gelembung 'Tips: Klik matahari...' menjadi posisi normal (tidak melayang) di bawah konten pada layar HP */
-  .tips-bubble-mobile-fix,
-  .hero-tips, .scene-tips, .bg-tips, .interactive-tips, .tip-badge, .floating-tip, .tips-box {
-    position: relative !important;
-    bottom: auto !important;
-    top: auto !important;
-    left: auto !important;
-    right: auto !important;
-    transform: none !important;
-    display: block !important;
-    width: 92% !important;
-    max-width: 92% !important;
-    margin: 16px auto 8px auto !important;
-    padding: 10px 14px !important;
-    font-size: 12px !important;
-    line-height: 1.4 !important;
-    text-align: center !important;
-    border-radius: 14px !important;
-    z-index: 5 !important;
+  /* Susun kartu karakter & kartu kategori menjadi 1 kolom penuh agar teks lega dan tidak terpotong per huruf */
+  .character-grid, .role-grid, .karakter-grid, .destinasi-grid, .kategori-grid,
+  div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
   }
-  /* Beri jarak bawah ekstra pada pembungkus banner/simulasi agar gelembung Tips punya ruang lega */
-  #hero-banner-wrapper, .hero-wrapper, .banner-wrapper, .simulasi-wrapper {
-    height: auto !important;
-    min-height: auto !important;
-    padding-bottom: 18px !important;
-  }
-  div[style*="display: flex"], div[style*="display:flex"], .flex, .d-flex, .row {
-    flex-wrap: wrap !important;
-  }
-  div[style*="display: flex"] > div,
-  div[style*="display:flex"] > div,
+  /* Rapikan kotak Pemandu Petualangan (Maskot Enggang) */
   .mascot-box, .guide-box, .dialog-box, .speech-bubble {
     width: 100% !important;
-    min-width: 0 !important;
-    flex: 1 1 100% !important;
-    word-wrap: break-word !important;
-    overflow-wrap: break-word !important;
-    white-space: normal !important;
+    max-width: 100% !important;
+  }
+  /* Rapikan area rating & tombol ulasan/kuis */
+  .rating-box, .review-header, .ulasan-header, .quiz-header-stats {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 10px !important;
   }
   button, .btn, a[class*="btn"] {
     max-width: 100% !important;
     white-space: normal !important;
     height: auto !important;
   }
-  .rating-box, .review-header, .ulasan-header, .quiz-header-stats {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 10px !important;
-    padding: 12px !important;
-  }
-  div[style*="grid-template-columns"], .grid {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 12px !important;
-  }
   h1 { font-size: 1.35rem !important; line-height: 1.3 !important; }
   h2 { font-size: 1.15rem !important; line-height: 1.3 !important; }
   h3 { font-size: 1.05rem !important; }
-  p, span, div { word-break: break-word !important; }
 }
 </style>
 </head>
