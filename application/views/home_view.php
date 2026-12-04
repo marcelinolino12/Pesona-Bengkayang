@@ -275,24 +275,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style id="mobile-responsive-override">
-/* Hanya aktif di layar HP (<= 768px). Tidak mengubah properti display section/halaman SPA */
+/* Hanya berlaku untuk layar HP/Tablet (<= 768px). Tampilan Laptop/Desktop 100% TETAP ASLI */
 @media only screen and (max-width: 768px) {
   html, body {
     max-width: 100vw !important;
     overflow-x: hidden !important;
   }
-  /* Mencegah teks keluar dari kolom tanpa memotong kata di tengah huruf */
+  /* Mencegah huruf terpotong paksa di tengah kata */
   * {
     box-sizing: border-box;
     word-break: normal !important;
     overflow-wrap: break-word !important;
   }
-  /* Susun kartu karakter & kategori menjadi 1 kolom agar tulisan lega di dalam kotak */
-  .character-grid, .role-grid, .karakter-grid, .destinasi-grid, .kategori-grid,
-  [style*="grid-template-columns"] {
-    grid-template-columns: 1fr !important;
+  /* Susun kartu karakter (Fotografer Bahari, dll) menjadi 1 kolom penuh di HP */
+  #container-simulasi .row > [class*="col-"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    margin-bottom: 10px !important;
   }
-  /* Kotak Pemandu Petualangan (Si Enggang) menumpuk atas-bawah agar teks tidak terpotong ke kanan */
+  .card-karakter {
+    width: 100% !important;
+  }
+  /* Rapikan kotak Pemandu Petualangan (Si Enggang) agar menumpuk atas-bawah di HP */
   .mascot-flex-mobile {
     flex-direction: column !important;
     align-items: center !important;
@@ -302,7 +307,7 @@
     width: 100% !important;
     max-width: 100% !important;
   }
-  /* Tombol bulat (Keluar Kuis & Tulis Ulasan) turun baris jika sempit agar tidak terpotong di tepi kanan */
+  /* Rapikan header Kuis & Ulasan agar tombol Keluar Kuis / Tulis Ulasan tidak terpotong di kanan */
   .wrap-header-mobile {
     flex-wrap: wrap !important;
     justify-content: center !important;
@@ -313,9 +318,9 @@
 <script id="mobile-tips-fix">
 (function() {
   function rapikanHP() {
-    if (window.innerWidth > 768) return; // Laptop 100% tidak disentuh
+    if (window.innerWidth > 768) return; // Laptop 100% tidak diubah
     document.querySelectorAll('div, p, span').forEach(function(el) {
-      // 1. Rapikan balon hitam 'Tips: Klik matahari...' agar di paling bawah wadah dan tidak menimpa tombol
+      // 1. Rapikan balon hitam 'Tips: Klik matahari...' ke bawah wadah agar tidak menimpa tombol
       if (el.children.length <= 2 && el.textContent && el.textContent.indexOf('Tips: Klik matahari') !== -1) {
         el.style.setProperty('position', 'relative', 'important');
         el.style.setProperty('bottom', 'auto', 'important');
@@ -337,12 +342,12 @@
       }
       // 2. Rapikan kotak Pemandu Petualangan (Si Enggang)
       if (el.textContent && el.textContent.indexOf('Pemandu Petualangan') !== -1) {
-        var flexBox = el.closest('[style*="display: flex"], [style*="display:flex"]');
+        var flexBox = el.closest('[style*="display: flex"], [style*="display:flex"], .d-flex');
         if (flexBox) flexBox.classList.add('mascot-flex-mobile');
       }
-      // 3. Rapikan baris header Kuis & Ulasan agar tombol tidak terpotong di kanan
+      // 3. Rapikan header Kuis & Ulasan
       if (el.textContent && (el.textContent.indexOf('Keluar Kuis') !== -1 || el.textContent.indexOf('Tulis Ulasan') !== -1)) {
-        var rowBox = el.closest('[style*="display: flex"], [style*="display:flex"]');
+        var rowBox = el.closest('[style*="display: flex"], [style*="display:flex"], .d-flex');
         if (rowBox) rowBox.classList.add('wrap-header-mobile');
       }
     });
