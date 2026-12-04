@@ -3,6 +3,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 ?><!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="utf-8">
 <title>Database Error</title>
 <style type="text/css">
@@ -54,6 +55,87 @@ p {
 	margin: 12px 15px 12px 15px;
 }
 </style>
+<style id="mobile-responsive-override">
+/* Hanya aktif di layar HP (<= 768px). Tidak mengubah properti display section/halaman SPA */
+@media only screen and (max-width: 768px) {
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+  /* Mencegah teks keluar dari kolom tanpa memotong kata di tengah huruf */
+  * {
+    box-sizing: border-box;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+  }
+  /* Susun kartu karakter & kategori menjadi 1 kolom agar tulisan lega di dalam kotak */
+  .character-grid, .role-grid, .karakter-grid, .destinasi-grid, .kategori-grid,
+  [style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+  /* Kotak Pemandu Petualangan (Si Enggang) menumpuk atas-bawah agar teks tidak terpotong ke kanan */
+  .mascot-flex-mobile {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .mascot-flex-mobile > div {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  /* Tombol bulat (Keluar Kuis & Tulis Ulasan) turun baris jika sempit agar tidak terpotong di tepi kanan */
+  .wrap-header-mobile {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px !important;
+  }
+}
+</style>
+<script id="mobile-tips-fix">
+(function() {
+  function rapikanHP() {
+    if (window.innerWidth > 768) return; // Laptop 100% tidak disentuh
+    document.querySelectorAll('div, p, span').forEach(function(el) {
+      // 1. Rapikan balon hitam 'Tips: Klik matahari...' agar di paling bawah wadah dan tidak menimpa tombol
+      if (el.children.length <= 2 && el.textContent && el.textContent.indexOf('Tips: Klik matahari') !== -1) {
+        el.style.setProperty('position', 'relative', 'important');
+        el.style.setProperty('bottom', 'auto', 'important');
+        el.style.setProperty('top', 'auto', 'important');
+        el.style.setProperty('left', 'auto', 'important');
+        el.style.setProperty('right', 'auto', 'important');
+        el.style.setProperty('transform', 'none', 'important');
+        el.style.setProperty('display', 'block', 'important');
+        el.style.setProperty('width', '92%', 'important');
+        el.style.setProperty('margin', '14px auto 4px auto', 'important');
+        el.style.setProperty('padding', '8px 12px', 'important');
+        el.style.setProperty('font-size', '12px', 'important');
+        el.style.setProperty('text-align', 'center', 'important');
+        if (el.parentElement) {
+          el.parentElement.appendChild(el);
+          el.parentElement.style.setProperty('height', 'auto', 'important');
+          el.parentElement.style.setProperty('padding-bottom', '14px', 'important');
+        }
+      }
+      // 2. Rapikan kotak Pemandu Petualangan (Si Enggang)
+      if (el.textContent && el.textContent.indexOf('Pemandu Petualangan') !== -1) {
+        var flexBox = el.closest('[style*="display: flex"], [style*="display:flex"]');
+        if (flexBox) flexBox.classList.add('mascot-flex-mobile');
+      }
+      // 3. Rapikan baris header Kuis & Ulasan agar tombol tidak terpotong di kanan
+      if (el.textContent && (el.textContent.indexOf('Keluar Kuis') !== -1 || el.textContent.indexOf('Tulis Ulasan') !== -1)) {
+        var rowBox = el.closest('[style*="display: flex"], [style*="display:flex"]');
+        if (rowBox) rowBox.classList.add('wrap-header-mobile');
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', rapikanHP);
+  } else {
+    rapikanHP();
+  }
+  window.addEventListener('resize', rapikanHP);
+})();
+</script>
 </head>
 <body>
 	<div id="container">
