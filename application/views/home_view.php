@@ -259,7 +259,7 @@
             filter: drop-shadow(0 14px 22px rgba(25, 135, 84, 0.35));
         }
 
-        /* Kartu Pilihan 4 Kategori Wisata (Tampilan Halaman Penuh seperti Kuis) */
+        /* Kartu Pilihan 4 Kategori Wisata */
         .kategori-pilihan-card {
             border-radius: 20px;
             border: 2px solid rgba(25, 135, 84, 0.16);
@@ -292,8 +292,8 @@
         </div>
     </div>
 
-    <!-- HEADER / BANNER SLIDER (8 DESTINASI WISATA - AUTO SLIDE AKTIF) -->
-    <div class="container-fluid p-0 mb-4">
+    <!-- HEADER / BANNER SLIDER (HANYA TAMPIL DI BERANDA UTAMA) -->
+    <div id="hero-banner-wrapper" class="container-fluid p-0 mb-4">
         <div id="heroBgCarousel" class="carousel slide carousel-fade hero-banner-carousel" data-bs-ride="carousel" data-bs-interval="3500" data-bs-pause="false">
             <div class="carousel-indicators mb-3" style="z-index: 5;">
                 <button type="button" data-bs-target="#heroBgCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
@@ -508,7 +508,7 @@
             </div>
         </div>
 
-        <!-- HALAMAN PILIHAN 4 KATEGORI WISATA (MUNCUL SAAT MENU DESTINASI DIKLIK, SEPERTI HALAMAN KUIS) -->
+        <!-- HALAMAN PILIHAN 4 KATEGORI WISATA -->
         <div id="container-pilih-kategori" style="display: none;" class="py-3">
             <div class="bengkayang-bg-wrapper">
                 <div class="row justify-content-center bg-foreground-content">
@@ -694,6 +694,10 @@
             if (typeof hentikanTimerKuis === 'function') hentikanTimerKuis();
             if (typeof tutupNotifKuis === 'function') tutupNotifKuis();
 
+            // Sembunyikan banner atas saat membuka Kuis, Simulasi, Kategori, maupun Destinasi
+            let heroBanner = document.getElementById('hero-banner-wrapper');
+            if (heroBanner) heroBanner.style.display = 'none';
+
             document.getElementById('section-utama').style.display = 'none';
             document.getElementById('container-sekilas-info').style.display = 'none';
             document.getElementById('container-pilih-kategori').style.display = 'none';
@@ -706,13 +710,17 @@
 
         function resetTampilan() {
             sembunyikanSemuaContainer();
+            // Tampilkan kembali banner atas khusus di Beranda Utama
+            let heroBanner = document.getElementById('hero-banner-wrapper');
+            if (heroBanner) heroBanner.style.display = 'block';
+
             document.getElementById('section-utama').style.display = 'block';
             document.getElementById('container-sekilas-info').style.display = 'block';
             jalankanHeroSliderOtomatis();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Membuka halaman khusus pilihan 4 kategori wisata (seperti bukaKuis)
+        // Membuka halaman khusus pilihan 4 kategori wisata (tanpa banner atas)
         function bukaPilihanKategoriWisata() {
             sembunyikanSemuaContainer();
             document.getElementById('container-pilih-kategori').style.display = 'block';
