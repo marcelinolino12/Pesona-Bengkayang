@@ -3,7 +3,6 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 ?><!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="utf-8">
 <title>Database Error</title>
 <style type="text/css">
@@ -55,21 +54,23 @@ p {
 	margin: 12px 15px 12px 15px;
 }
 </style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style id="mobile-responsive-override">
-/* Hanya berlaku untuk layar HP/Tablet (<= 768px). Tampilan Laptop/Desktop 100% TETAP ASLI */
+/* Hanya berlaku di layar HP & Tablet (<= 768px). Tampilan Laptop/Desktop 100% TETAP ASLI */
 @media only screen and (max-width: 768px) {
   html, body {
     max-width: 100vw !important;
     overflow-x: hidden !important;
   }
-  /* Mencegah huruf terpotong paksa di tengah kata */
+  /* Pastikan teks tidak keluar dari kolom dan tidak dipotong di tengah kata */
   * {
     box-sizing: border-box;
     word-break: normal !important;
     overflow-wrap: break-word !important;
   }
-  /* Susun kartu karakter (Fotografer Bahari, dll) menjadi 1 kolom penuh di HP */
-  #container-simulasi .row > [class*="col-"] {
+  /* Susun kartu karakter (Fotografer Bahari, dll) & kategori menjadi 1 kolom penuh di HP */
+  #container-simulasi .row > [class*="col-"],
+  #container-pilih-kategori .row > [class*="col-"] {
     width: 100% !important;
     max-width: 100% !important;
     flex: 0 0 100% !important;
@@ -78,7 +79,7 @@ p {
   .card-karakter {
     width: 100% !important;
   }
-  /* Rapikan kotak Pemandu Petualangan (Si Enggang) agar menumpuk atas-bawah di HP */
+  /* Kotak Pemandu Petualangan (Si Enggang) menumpuk atas-bawah di HP */
   .mascot-flex-mobile {
     flex-direction: column !important;
     align-items: center !important;
@@ -99,7 +100,7 @@ p {
 <script id="mobile-tips-fix">
 (function() {
   function rapikanHP() {
-    if (window.innerWidth > 768) return; // Laptop 100% tidak diubah
+    if (window.innerWidth > 768) return; // Laptop 100% tidak disentuh
     document.querySelectorAll('div, p, span').forEach(function(el) {
       // 1. Rapikan balon hitam 'Tips: Klik matahari...' ke bawah wadah agar tidak menimpa tombol
       if (el.children.length <= 2 && el.textContent && el.textContent.indexOf('Tips: Klik matahari') !== -1) {
