@@ -1,0 +1,28 @@
+﻿/* === PERBAIKAN TAMPILAN MOBILE (HP) === */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+@media (max-width: 640px) {
+  /* 1. Mencegah kartu menu utama terpotong di bawah */
+  main, section, .container, [class*="card"], [class*="hero"] {
+    height: auto !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+  /* 2. Mencegah teks & badge melebar keluar layar kanan */
+  * {
+    max-width: 100%;
+    box-sizing: border-box;
+    word-wrap: break-word;
+  }
+  /* 3. Merapikan paragraf justify yang renggang di HP */
+  p {
+    text-align: left !important;
+    line-height: 1.6 !important;
+  }
+  /* 4. Memberi ruang bawah agar konten tidak tertutup floating tips */
+  body {
+    padding-bottom: 5rem !important;
+  }
+}

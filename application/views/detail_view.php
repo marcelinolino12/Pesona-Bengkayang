@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -20,6 +20,7 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.08);
         }
     </style>
+  <link rel="stylesheet" href="<?= base_url('assets/css/mobile-fix.css') ?>">
 </head>
 <body>
 
