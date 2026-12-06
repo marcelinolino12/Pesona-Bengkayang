@@ -272,7 +272,7 @@
             box-shadow: 0 12px 26px rgba(25, 135, 84, 0.2) !important;
         }
     </style>
-  <link rel="stylesheet" href="<?= base_url('assets/css/mobile-fix.css?v=3">
+  <link rel="stylesheet" href="/assets/css/mobile-fix.css?v=3">
 </head>
 <body>
 
@@ -763,4 +763,5 @@
     </script>
 </body>
 </html>
+
 
