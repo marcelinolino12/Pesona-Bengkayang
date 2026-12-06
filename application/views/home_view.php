@@ -272,8 +272,7 @@
             box-shadow: 0 12px 26px rgba(25, 135, 84, 0.2) !important;
         }
     </style>
-  <link rel="stylesheet" href="/assets/css/mobile-fix.css?v=3">
-</head>
+  </head>
 <body>
 
     <!-- SPLASH SCREEN FULLSCREEN -->
@@ -761,7 +760,85 @@
             if(img3) img3.classList.remove('maskot-animasi-aktif');
         }
     </script>
+<style id="force-mobile-responsive">
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+  @media screen and (max-width: 768px) {
+    /* 1. BUKA KUNCI TINGGI CARD DI HOME & DESTINASI AGAR TIDAK TERPOTONG */
+    .bengkayang-bg-wrapper,
+    .bg-foreground-content,
+    .home-glass-card,
+    #container-pilih-kategori .card,
+    #container-destinasi .card,
+    #sim-card-body,
+    .glass-panel {
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+    /* Beri jarak bawah ekstra pada wrapper latar belakang alam agar floating tips tidak menimpa kartu terakhir */
+    .bengkayang-bg-wrapper {
+      padding-bottom: 65px !important;
+    }
+    /* 2. RAPIKAN BADGE & TEKS PANJANG AGAR TIDAK TERPOTONG KE SAMPING */
+    .badge {
+      white-space: normal !important;
+      word-wrap: break-word !important;
+      overflow-wrap: break-word !important;
+      line-height: 1.4 !important;
+      max-width: 100% !important;
+      display: inline-block !important;
+      text-align: center !important;
+    }
+    h1, h2, h3, h4, h5, h6, p, span, a, button, div {
+      word-wrap: break-word !important;
+      overflow-wrap: break-word !important;
+      max-width: 100%;
+    }
+    /* 3. RAPIKAN BARIS RATING & TOMBOL "TULIS ULASAN" DI HALAMAN DESTINASI */
+    #container-destinasi .d-flex.align-items-center.justify-content-between,
+    #container-destinasi .d-flex.align-items-center {
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+    }
+    /* Ubah tombol bulat Tulis Ulasan menjadi tombol pill rapi di HP agar tidak bertabrakan dengan bintang */
+    #container-destinasi button[onclick*="Ulasan"],
+    #container-destinasi .btn-success.rounded-circle {
+      width: auto !important;
+      height: auto !important;
+      border-radius: 50px !important;
+      padding: 6px 14px !important;
+      font-size: 0.78rem !important;
+    }
+    /* 4. RAPIKAN HALAMAN SIMULASI DI HP */
+    #sim-card-body {
+      padding: 14px 10px 65px 10px !important;
+      min-height: auto !important;
+    }
+    #sim-stage-karakter .d-flex.align-items-center {
+      flex-direction: column !important;
+      text-align: center !important;
+    }
+    #sim-stage-karakter p,
+    p {
+      text-align: left !important;
+      line-height: 1.55 !important;
+    }
+    /* 5. RAPIKAN FLOATING TIPS HITAM DI BAGIAN BAWAH */
+    .bengkayang-bg-wrapper > .position-absolute.bottom-0,
+    #sim-card-body > .position-absolute.bottom-0 {
+      width: 92% !important;
+      font-size: 0.7rem !important;
+      line-height: 1.3 !important;
+      padding: 6px 10px !important;
+      text-align: center !important;
+    }
+  }
+</style>
 </body>
 </html>
+
 
 
