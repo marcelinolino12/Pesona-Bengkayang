@@ -570,7 +570,7 @@
                                     <div class="col-md-6">
                                         <div onclick="tampilkanWisata('Pegunungan')" class="card h-100 kategori-pilihan-card p-4 bg-white shadow-sm">
                                             <div class="d-flex align-items-center gap-3 mb-3">
-                                                <div class="bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 55px; height: 55px; font-size: 1.6rem;">&#127956;&#65039;</div>
+                                                <div class="bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 55px; height: 55px; font-size: 1.6rem;">&#127755;</div>
                                                 <div>
                                                     <h4 class="fw-bold text-dark mb-1">Pegunungan & Dataran Tinggi</h4>
                                                     <span class="badge bg-warning bg-opacity-25 text-dark rounded-pill">2 Destinasi Pendakian</span>
