@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -517,7 +517,7 @@
                             <div class="card-header bg-success text-white p-4 border-0 d-flex justify-content-between align-items-center flex-wrap gap-2">
                                 <div>
                                     <span class="badge bg-warning text-dark px-3 py-1 rounded-pill fw-bold mb-2" style="font-size: 0.75rem;">
-                                        ðŸ—ºï¸ Direktori Pariwisata Bumi Sebalo
+                                        &#128506;&#65039;&#128506;&#65039; Direktori Pariwisata Bumi Sebalo
                                     </span>
                                     <h3 class="fw-bold mb-0">Pilih Kategori Destinasi Wisata</h3>
                                 </div>
@@ -536,7 +536,7 @@
                                     <div class="col-md-6">
                                         <div onclick="tampilkanWisata('Pulau')" class="card h-100 kategori-pilihan-card p-4 bg-white shadow-sm">
                                             <div class="d-flex align-items-center gap-3 mb-3">
-                                                <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 55px; height: 55px; font-size: 1.6rem;">ðŸŒ´</div>
+                                                <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 55px; height: 55px; font-size: 1.6rem;">&#127796;</div>
                                                 <div>
                                                     <h4 class="fw-bold text-dark mb-1">Wisata Pulau</h4>
                                                     <span class="badge bg-success bg-opacity-10 text-success rounded-pill">2 Destinasi Bahari</span>
@@ -553,7 +553,7 @@
                                     <div class="col-md-6">
                                         <div onclick="tampilkanWisata('Air Terjun')" class="card h-100 kategori-pilihan-card p-4 bg-white shadow-sm">
                                             <div class="d-flex align-items-center gap-3 mb-3">
-                                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 55px; height: 55px; font-size: 1.6rem;">ðŸ’§</div>
+                                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 55px; height: 55px; font-size: 1.6rem;">&#128167;</div>
                                                 <div>
                                                     <h4 class="fw-bold text-dark mb-1">Air Terjun (Riam)</h4>
                                                     <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill">2 Destinasi Alam</span>
@@ -570,7 +570,7 @@
                                     <div class="col-md-6">
                                         <div onclick="tampilkanWisata('Pegunungan')" class="card h-100 kategori-pilihan-card p-4 bg-white shadow-sm">
                                             <div class="d-flex align-items-center gap-3 mb-3">
-                                                <div class="bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 55px; height: 55px; font-size: 1.6rem;">â›°ï¸</div>
+                                                <div class="bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 55px; height: 55px; font-size: 1.6rem;">&#9968;&#65039;</div>
                                                 <div>
                                                     <h4 class="fw-bold text-dark mb-1">Pegunungan & Dataran Tinggi</h4>
                                                     <span class="badge bg-warning bg-opacity-25 text-dark rounded-pill">2 Destinasi Pendakian</span>
@@ -587,7 +587,7 @@
                                     <div class="col-md-6">
                                         <div onclick="tampilkanWisata('Budaya')" class="card h-100 kategori-pilihan-card p-4 bg-white shadow-sm">
                                             <div class="d-flex align-items-center gap-3 mb-3">
-                                                <div class="bg-danger text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 55px; height: 55px; font-size: 1.6rem;">ðŸŽ­</div>
+                                                <div class="bg-danger text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 55px; height: 55px; font-size: 1.6rem;">&#127917;</div>
                                                 <div>
                                                     <h4 class="fw-bold text-dark mb-1">Budaya & Tradisi</h4>
                                                     <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill">2 Destinasi Adat</span>
