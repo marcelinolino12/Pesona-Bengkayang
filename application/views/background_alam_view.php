@@ -370,8 +370,25 @@
     </svg>
 
     <!-- PETUNJUK BAWAH -->
-    <div class="mt-3 pt-2 text-center"><div class="mt-3 mx-auto bottom-0 start-50 translate-middle-x mb-2 px-3 py-1 rounded-pill bg-dark bg-opacity-75 text-white fw-semibold" style="z-index: 4; font-size: 0.75rem; pointer-events: none;">
-        ✨ Tips: Klik matahari</div>, awan, burung, rumah adat, atau satwa di latar belakang!
+    <style>
+        @media (max-width: 768px) {
+            .bengkayang-bg-wrapper {
+                padding-bottom: 58px !important;
+            }
+            .bengkayang-tips-pill {
+                width: 92% !important;
+                max-width: 360px !important;
+                white-space: normal !important;
+                text-align: center !important;
+                line-height: 1.3 !important;
+                font-size: 0.68rem !important;
+                padding: 5px 12px !important;
+                border-radius: 14px !important;
+            }
+        }
+    </style>
+    <div class="bengkayang-tips-pill position-absolute bottom-0 start-50 translate-middle-x mb-2 px-3 py-1 rounded-pill bg-dark bg-opacity-75 text-white fw-semibold" style="z-index: 4; font-size: 0.75rem; pointer-events: none; white-space: nowrap;">
+        &#10024; Tips: Klik matahari, awan, burung, rumah adat, atau satwa di latar belakang!
     </div>
 </template>
 
