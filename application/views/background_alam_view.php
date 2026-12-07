@@ -370,8 +370,8 @@
     </svg>
 
     <!-- PETUNJUK BAWAH -->
-    <div class="position-absolute bottom-0 start-50 translate-middle-x mb-2 px-3 py-1 rounded-pill bg-dark bg-opacity-75 text-white fw-semibold" style="z-index: 4; font-size: 0.75rem; pointer-events: none;">
-        ✨ Tips: Klik matahari, awan, burung, rumah adat, atau satwa di latar belakang!
+    <div class="mt-3 pt-2 text-center"><div class="mt-3 mx-auto bottom-0 start-50 translate-middle-x mb-2 px-3 py-1 rounded-pill bg-dark bg-opacity-75 text-white fw-semibold" style="z-index: 4; font-size: 0.75rem; pointer-events: none;">
+        ✨ Tips: Klik matahari</div>, awan, burung, rumah adat, atau satwa di latar belakang!
     </div>
 </template>
 
