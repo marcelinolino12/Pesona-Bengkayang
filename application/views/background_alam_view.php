@@ -372,8 +372,9 @@
     <!-- PETUNJUK BAWAH -->
     <style>
         @media (max-width: 768px) {
-            .bengkayang-bg-wrapper {
-                padding-bottom: 58px !important;
+            .bengkayang-bg-wrapper,
+            .sim-stage {
+                padding-bottom: 65px !important;
             }
             .bengkayang-tips-pill {
                 width: 92% !important;
