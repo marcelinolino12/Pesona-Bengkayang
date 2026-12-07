@@ -272,7 +272,25 @@
             box-shadow: 0 12px 26px rgba(25, 135, 84, 0.2) !important;
         }
     </style>
-  </head>
+  <style>
+@media (max-width: 768px) {
+    .simulasi-btn-wrap,
+    #sim-stage-map {
+        padding-bottom: 72px !important;
+    }
+    .bengkayang-tips-pill {
+        width: 92% !important;
+        max-width: 350px !important;
+        white-space: normal !important;
+        text-align: center !important;
+        line-height: 1.3 !important;
+        font-size: 0.68rem !important;
+        padding: 6px 12px !important;
+        border-radius: 14px !important;
+    }
+}
+</style>
+</head>
 <body>
 
     <!-- SPLASH SCREEN FULLSCREEN -->
