@@ -517,7 +517,7 @@
                             <div class="card-header bg-success text-white p-4 border-0 d-flex justify-content-between align-items-center flex-wrap gap-2">
                                 <div>
                                     <span class="badge bg-warning text-dark px-3 py-1 rounded-pill fw-bold mb-2" style="font-size: 0.75rem;">
-                                        &#128506;&#65039; Direktori Pariwisata Bumi Sebalo
+                                        &#128506; Direktori Pariwisata Bumi Sebalo
                                     </span>
                                     <h3 class="fw-bold mb-0">Pilih Kategori Destinasi Wisata</h3>
                                 </div>
@@ -570,7 +570,7 @@
                                     <div class="col-md-6">
                                         <div onclick="tampilkanWisata('Pegunungan')" class="card h-100 kategori-pilihan-card p-4 bg-white shadow-sm">
                                             <div class="d-flex align-items-center gap-3 mb-3">
-                                                <div class="bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 55px; height: 55px; font-size: 1.6rem;">&#9968;&#65039;</div>
+                                                <div class="bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 55px; height: 55px; font-size: 1.6rem;">&#9968;</div>
                                                 <div>
                                                     <h4 class="fw-bold text-dark mb-1">Pegunungan & Dataran Tinggi</h4>
                                                     <span class="badge bg-warning bg-opacity-25 text-dark rounded-pill">2 Destinasi Pendakian</span>
