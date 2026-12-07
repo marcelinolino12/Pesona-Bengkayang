@@ -1,4 +1,5 @@
-<?php
+﻿<?php
+header('Content-Type: text/html; charset=utf-8');
 error_reporting(E_ALL & ~E_DEPRECATED & ~E_STRICT);
 ini_set('display_errors', 0);
 /**
@@ -315,3 +316,4 @@ switch (ENVIRONMENT)
  * And away we go...
  */
 require_once BASEPATH.'core/CodeIgniter.php';
+
