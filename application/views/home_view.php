@@ -517,7 +517,7 @@
                             <div class="card-header bg-success text-white p-4 border-0 d-flex justify-content-between align-items-center flex-wrap gap-2">
                                 <div>
                                     <span class="badge bg-warning text-dark px-3 py-1 rounded-pill fw-bold mb-2" style="font-size: 0.75rem;">
-                                        &#128506;&#65039;&#128506;&#65039; Direktori Pariwisata Bumi Sebalo
+                                        &#128506;&#65039; Direktori Pariwisata Bumi Sebalo
                                     </span>
                                     <h3 class="fw-bold mb-0">Pilih Kategori Destinasi Wisata</h3>
                                 </div>
