@@ -24,9 +24,8 @@
         </p>
     </div>
 </div>
-<script>
+<script><script>
     let audioMaskotGlobal = new Audio();
-    let antreanTeksMaskot = [];
     let indexPesanBeranda = 0;
     const pesanPilihanEnggang = [
         "Halo! Aku Si Enggang. Mari menjelajahi keindahan wisata dan budaya di Bumi Sebalo bersama-sama!",
@@ -35,7 +34,6 @@
         "Jangan lupa coba fitur Simulasi game interaktif dan Kuis Wisata untuk menguji wawasanmu!"
     ];
     function hentikanSuaraEnggang() {
-        antreanTeksMaskot = [];
         audioMaskotGlobal.pause();
         audioMaskotGlobal.currentTime = 0;
         if (window.speechSynthesis) window.speechSynthesis.cancel();
@@ -44,45 +42,40 @@
             if (el) el.classList.remove('maskot-berbicara');
         });
     }
-    function pecahTeksMaksimal(teks, maxLen = 170) {
-        let kalimat = teks.match(/[^.!?]+[.!?]*/g) || [teks];
-        let hasil = [], sementara = "";
-        for (let k of kalimat) {
-            if ((sementara + k).length <= maxLen) sementara += k;
-            else {
-                if (sementara.trim()) hasil.push(sementara.trim());
-                sementara = k;
-            }
-        }
-        if (sementara.trim()) hasil.push(sementara.trim());
-        return hasil;
-    }
-    function fallbackSuaraBrowser(teks, targetImgId) {
+    function putarSuaraLokal(teks, targetImgId) {
         if (!window.speechSynthesis) { hentikanSuaraEnggang(); return; }
+        window.speechSynthesis.cancel();
         let u = new SpeechSynthesisUtterance(teks);
         u.lang = 'id-ID';
+        u.rate = 0.95;
+        u.pitch = 1.0;
         let voices = window.speechSynthesis.getVoices();
-        let vId = voices.find(v => v.lang.includes('id'));
+        let vId = voices.find(v => v.lang && v.lang.toLowerCase().includes('id'));
         if (vId) u.voice = vId;
-        u.onend = () => hentikanSuaraEnggang();
-        window.speechSynthesis.speak(u);
-    }
-    function putarAntreanBerikutnya(targetImgId, teksUtuhFallback) {
-        if (antreanTeksMaskot.length === 0) { hentikanSuaraEnggang(); return; }
-        let potongan = antreanTeksMaskot.shift();
-        audioMaskotGlobal.src = "tts.php?q=" + encodeURIComponent(potongan);
         let imgEl = document.getElementById(targetImgId);
         if (imgEl) imgEl.classList.add('maskot-berbicara');
-        audioMaskotGlobal.onended = () => putarAntreanBerikutnya(targetImgId, teksUtuhFallback);
-        audioMaskotGlobal.onerror = () => fallbackSuaraBrowser(teksUtuhFallback, targetImgId);
-        audioMaskotGlobal.play().catch(() => fallbackSuaraBrowser(teksUtuhFallback, targetImgId));
+        u.onend = () => hentikanSuaraEnggang();
+        u.onerror = () => hentikanSuaraEnggang();
+        window.speechSynthesis.speak(u);
     }
     function suarakanSiEnggang(teksInput, targetImgId = 'maskot-beranda-img') {
         hentikanSuaraEnggang();
         if (!teksInput) return;
         let teksBersih = teksInput.replace(/\bEngang\b/gi, 'Enggang').replace(/[\u{1F600}-\u{1F6FF}🦜🌴🏔️✨🌿ðŸŒ¿]/gu, '').trim();
-        antreanTeksMaskot = pecahTeksMaksimal(teksBersih);
-        putarAntreanBerikutnya(targetImgId, teksBersih);
+        // Coba putar via tts.php dulu; jika gagal/kosong langsung bunyi via browser tanpa jeda
+        audioMaskotGlobal.src = "tts.php?q=" + encodeURIComponent(teksBersih.substring(0, 190));
+        let imgEl = document.getElementById(targetImgId);
+        if (imgEl) imgEl.classList.add('maskot-berbicara');
+        let sudahFallback = false;
+        const jalankanFallback = () => {
+            if (!sudahFallback) {
+                sudahFallback = true;
+                putarSuaraLokal(teksBersih, targetImgId);
+            }
+        };
+        audioMaskotGlobal.onended = () => hentikanSuaraEnggang();
+        audioMaskotGlobal.onerror = jalankanFallback;
+        audioMaskotGlobal.play().catch(jalankanFallback);
     }
     function bacaTeksEnggangBeranda() {
         let el = document.getElementById('teks-maskot');
@@ -95,7 +88,9 @@
         if (el) el.innerText = pesanPilihanEnggang[indexPesanBeranda];
         bacaTeksEnggangBeranda();
     }
+    if (window.speechSynthesis) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
     window.addEventListener('beforeunload', hentikanSuaraEnggang);
 </script>
-
-
