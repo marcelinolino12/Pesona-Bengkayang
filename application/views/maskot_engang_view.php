@@ -70,7 +70,7 @@
     function putarAntreanBerikutnya(targetImgId, teksUtuhFallback) {
         if (antreanTeksMaskot.length === 0) { hentikanSuaraEnggang(); return; }
         let potongan = antreanTeksMaskot.shift();
-        audioMaskotGlobal.src = "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=id&q=" + encodeURIComponent(potongan);
+        audioMaskotGlobal.src = "tts.php?q=" + encodeURIComponent(potongan);
         let imgEl = document.getElementById(targetImgId);
         if (imgEl) imgEl.classList.add('maskot-berbicara');
         audioMaskotGlobal.onended = () => putarAntreanBerikutnya(targetImgId, teksUtuhFallback);
@@ -97,3 +97,4 @@
     }
     window.addEventListener('beforeunload', hentikanSuaraEnggang);
 </script>
+
