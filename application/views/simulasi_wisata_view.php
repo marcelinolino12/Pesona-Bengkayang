@@ -1,4 +1,4 @@
-<!-- CONTAINER SIMULASI INTERAKTIF PETUALANGAN ADVENTURE BENGKAYANG -->
+﻿<!-- CONTAINER SIMULASI INTERAKTIF PETUALANGAN ADVENTURE BENGKAYANG -->
 <div id="container-simulasi" style="display: none;" class="py-3">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
@@ -865,7 +865,7 @@
             if (imgMaskot) imgMaskot.classList.remove('maskot-animasi-aktif');
         };
 
-        window.speechSynthesis.speak(utterance);
+        suarakanSiEnggang(utterance.text, "maskot-gameplay-img");
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -1346,7 +1346,7 @@
             if (imgMaskot) imgMaskot.classList.remove('maskot-animasi-aktif');
         };
 
-        window.speechSynthesis.speak(utterance);
+        suarakanSiEnggang(utterance.text, "maskot-gameplay-img");
     }
 
     function ulangSuaraSoalSimulasi() {

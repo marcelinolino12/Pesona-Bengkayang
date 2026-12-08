@@ -1,4 +1,4 @@
-<!-- ===================================================================== -->
+﻿<!-- ===================================================================== -->
 <!-- FILE KHUSUS KOMPONEN MASKOT & MESIN SUARA SI ENGGANG                  -->
 <!-- ===================================================================== -->
 <div class="p-3 d-flex flex-column align-items-center">
@@ -24,82 +24,76 @@
         </p>
     </div>
 </div>
-
 <script>
-    const synthMaskot = window.speechSynthesis;
-    let utteranceMaskot = null;
-
-    const pesanPilihanEnggang = [
-        "Halo! Aku Si Enggang. Mari menjelajahi keindahan wisata dan budaya di Bumi Sebalo bersama-sama! 🌿",
-        "Tahukah kamu? Kabupaten Bengkayang memiliki pulau eksotis hingga air terjun yang asri lho!",
-        "Jangan lupa cicipi pengalaman seru naik perahu ke Pulau Lemukutan dan saksikan indahnya bawah laut!",
-        "Semangat menjelajahi pariwisata Bumi Sebalo ini ya!"
-    ];
+    let audioMaskotGlobal = new Audio();
+    let antreanTeksMaskot = [];
     let indexPesanBeranda = 0;
-
+    const pesanPilihanEnggang = [
+        "Halo! Aku Si Enggang. Mari menjelajahi keindahan wisata dan budaya di Bumi Sebalo bersama-sama!",
+        "Tahukah kamu? Burung Enggang Gading adalah simbol keagungan dan kelestarian alam Kalimantan!",
+        "Yuk, klik tombol Destinasi Wisata Bengkayang untuk melihat pesona alam dan budaya kita!",
+        "Jangan lupa coba fitur Simulasi game interaktif dan Kuis Wisata untuk menguji wawasanmu!"
+    ];
     function hentikanSuaraEnggang() {
-        if (synthMaskot && synthMaskot.speaking) {
-            synthMaskot.cancel();
-        }
-        ['maskot-beranda-img', 'maskot-gameplay-img', 'modal-maskot-img'].forEach(id => {
+        antreanTeksMaskot = [];
+        audioMaskotGlobal.pause();
+        audioMaskotGlobal.currentTime = 0;
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        ['maskot-beranda-img', 'maskot-gameplay-img', 'modal-maskot-img', 'maskot-pemandu-img', 'maskot-modal-img', 'maskot-simulasi-welcome-img'].forEach(id => {
             let el = document.getElementById(id);
-            if (el) el.classList.remove('maskot-animasi-aktif');
+            if (el) el.classList.remove('maskot-berbicara');
         });
     }
-
-    // Alias kompatibilitas jika file lain masih memanggil nama lama
-    function hentikanSuaraEngang() {
-        hentikanSuaraEnggang();
+    function pecahTeksMaksimal(teks, maxLen = 170) {
+        let kalimat = teks.match(/[^.!?]+[.!?]*/g) || [teks];
+        let hasil = [], sementara = "";
+        for (let k of kalimat) {
+            if ((sementara + k).length <= maxLen) sementara += k;
+            else {
+                if (sementara.trim()) hasil.push(sementara.trim());
+                sementara = k;
+            }
+        }
+        if (sementara.trim()) hasil.push(sementara.trim());
+        return hasil;
     }
-
-    function pilihSuaraIndonesiaNormal() {
-        let voices = synthMaskot.getVoices();
-        return voices.find(v => v.lang === 'id-ID' || v.lang === 'id_ID') || null;
+    function fallbackSuaraBrowser(teks, targetImgId) {
+        if (!window.speechSynthesis) { hentikanSuaraEnggang(); return; }
+        let u = new SpeechSynthesisUtterance(teks);
+        u.lang = 'id-ID';
+        let voices = window.speechSynthesis.getVoices();
+        let vId = voices.find(v => v.lang.includes('id'));
+        if (vId) u.voice = vId;
+        u.onend = () => hentikanSuaraEnggang();
+        window.speechSynthesis.speak(u);
     }
-
+    function putarAntreanBerikutnya(targetImgId, teksUtuhFallback) {
+        if (antreanTeksMaskot.length === 0) { hentikanSuaraEnggang(); return; }
+        let potongan = antreanTeksMaskot.shift();
+        audioMaskotGlobal.src = "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=id&q=" + encodeURIComponent(potongan);
+        let imgEl = document.getElementById(targetImgId);
+        if (imgEl) imgEl.classList.add('maskot-berbicara');
+        audioMaskotGlobal.onended = () => putarAntreanBerikutnya(targetImgId, teksUtuhFallback);
+        audioMaskotGlobal.onerror = () => fallbackSuaraBrowser(teksUtuhFallback, targetImgId);
+        audioMaskotGlobal.play().catch(() => fallbackSuaraBrowser(teksUtuhFallback, targetImgId));
+    }
     function suarakanSiEnggang(teksInput, targetImgId = 'maskot-beranda-img') {
-        if (!synthMaskot || !teksInput) return;
         hentikanSuaraEnggang();
-
-        if (synthMaskot.getVoices().length === 0) {
-            setTimeout(() => suarakanSiEnggang(teksInput, targetImgId), 100);
-            return;
-        }
-
-        // Ubah otomatis "Engang" menjadi "Enggang" & bersihkan emoji sebelum dibacakan
-        let teksBersih = teksInput.replace(/\bEngang\b/gi, 'Enggang').replace(/[\u{1F300}-\u{1FAFF}]/gu, '');
-
-        utteranceMaskot = new SpeechSynthesisUtterance(teksBersih);
-        utteranceMaskot.lang = 'id-ID';
-        utteranceMaskot.pitch = 1.0;
-        utteranceMaskot.rate = 1.0;
-
-        let voicePilihan = typeof dapatkanSuaraPemanduWanita === 'function' 
-            ? dapatkanSuaraPemanduWanita() 
-            : pilihSuaraIndonesiaNormal();
-
-        if (voicePilihan) {
-            utteranceMaskot.voice = voicePilihan;
-        }
-
-        let imgMaskot = document.getElementById(targetImgId);
-        utteranceMaskot.onstart = () => { if (imgMaskot) imgMaskot.classList.add('maskot-animasi-aktif'); };
-        utteranceMaskot.onend = () => { if (imgMaskot) imgMaskot.classList.remove('maskot-animasi-aktif'); };
-        utteranceMaskot.onerror = () => { if (imgMaskot) imgMaskot.classList.remove('maskot-animasi-aktif'); };
-
-        synthMaskot.speak(utteranceMaskot);
+        if (!teksInput) return;
+        let teksBersih = teksInput.replace(/\bEngang\b/gi, 'Enggang').replace(/[\u{1F600}-\u{1F6FF}🦜🌴🏔️✨🌿ðŸŒ¿]/gu, '').trim();
+        antreanTeksMaskot = pecahTeksMaksimal(teksBersih);
+        putarAntreanBerikutnya(targetImgId, teksBersih);
     }
-
     function bacaTeksEnggangBeranda() {
-        let teks = document.getElementById('teks-maskot').innerText;
+        let el = document.getElementById('teks-maskot');
+        let teks = el ? el.innerText : pesanPilihanEnggang[0];
         suarakanSiEnggang(teks, 'maskot-beranda-img');
     }
-
     function gantiPesanEnggangDanSuara() {
         indexPesanBeranda = (indexPesanBeranda + 1) % pesanPilihanEnggang.length;
-        document.getElementById('teks-maskot').innerText = pesanPilihanEnggang[indexPesanBeranda];
+        let el = document.getElementById('teks-maskot');
+        if (el) el.innerText = pesanPilihanEnggang[indexPesanBeranda];
         bacaTeksEnggangBeranda();
     }
-
     window.addEventListener('beforeunload', hentikanSuaraEnggang);
 </script>
