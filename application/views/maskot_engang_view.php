@@ -1,8 +1,7 @@
 ﻿<!-- ===================================================================== -->
-<!-- FILE KHUSUS KOMPONEN MASKOT & MESIN SUARA SI ENGGANG (TANPA FOLDER)   -->
+<!-- FILE KHUSUS KOMPONEN MASKOT & MESIN SUARA SI ENGGANG (EDGE & CHROME)  -->
 <!-- ===================================================================== -->
 <style>
-    /* Animasi Maskot Smooth & Tidak Lebay */
     .maskot-bubble-img {
         cursor: pointer;
         transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -51,6 +50,8 @@
     let audioMaskotGlobal = new Audio();
     let indexPesanBeranda = 0;
     let voiceTerbaikCache = null;
+    // Menyimpan referensi utterance secara global agar tidak terhapus Garbage Collector Edge/Chrome
+    window.utteranceAktifEnggang = null;
 
     const pesanPilihanEnggang = [
         "Halo! Aku Si Enggang. Mari menjelajahi keindahan wisata dan budaya di Bumi Sebalo bersama-sama! 🌿",
@@ -59,18 +60,17 @@
         "Jangan lupa coba fitur Simulasi game interaktif dan Kuis Wisata untuk menguji wawasanmu! ✨"
     ];
 
-    // Memilih profil suara terbaik yang paling natural & konsisten di tiap device
     function pilihSuaraTerbaik() {
-        if (!window.speechSynthesis) return null;
+        if (!('speechSynthesis' in window)) return null;
         const voices = window.speechSynthesis.getVoices();
-        if (!voices.length) return null;
+        if (!voices || !voices.length) return null;
 
-        // Urutan prioritas suara Indonesia yang paling halus (Chrome/Edge/Android/iOS)
+        // Prioritas suara natural terbaik untuk Microsoft Edge (Gadis/Ardi Online) & Chrome (Google)
         const prioritas = [
-            v => v.lang === 'id-ID' && v.name.includes('Google'),
-            v => v.lang === 'id-ID' && (v.name.includes('Gadis') || v.name.includes('Ardi') || v.name.includes('Natural')),
-            v => v.lang === 'id-ID' && (v.name.includes('Damayanti') || v.name.includes('Siri')),
-            v => v.lang && v.lang.toLowerCase().includes('id')
+            v => v.lang.toLowerCase().includes('id') && (v.name.includes('Gadis') || v.name.includes('Ardi')),
+            v => v.lang.toLowerCase().includes('id') && v.name.includes('Google'),
+            v => v.lang.toLowerCase().includes('id') && (v.name.includes('Natural') || v.name.includes('Online')),
+            v => v.lang.toLowerCase().includes('id')
         ];
 
         for (let cek of prioritas) {
@@ -86,33 +86,34 @@
     function hentikanSuaraEnggang() {
         audioMaskotGlobal.pause();
         audioMaskotGlobal.currentTime = 0;
-        if (window.speechSynthesis) window.speechSynthesis.cancel();
-        
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+        window.utteranceAktifEnggang = null;
+
         ['maskot-beranda-img', 'maskot-gameplay-img', 'modal-maskot-img', 'maskot-pemandu-img', 'maskot-modal-img', 'maskot-simulasi-welcome-img'].forEach(id => {
             let el = document.getElementById(id);
             if (el) el.classList.remove('maskot-berbicara');
         });
     }
 
-    function putarSuaraLokal(teks, targetImgId) {
-        if (!window.speechSynthesis) { 
-            hentikanSuaraEnggang(); 
-            return; 
+    function eksekusiSpeakEdgeSafe(teksNatural, targetImgId) {
+        if (!('speechSynthesis' in window)) {
+            hentikanSuaraEnggang();
+            return;
+        }
+
+        // Khusus Microsoft Edge: pastikan state synthesis tidak dalam keadaan paused/macet
+        if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
         }
         window.speechSynthesis.cancel();
 
-        // Beri jeda alami pada tanda baca agar intonasi terdengar lebih smooth & tidak terburu-buru
-        let teksNatural = teks
-            .replace(/!/g, '.')
-            .replace(/,/g, ', ');
-
         let u = new SpeechSynthesisUtterance(teksNatural);
         u.lang = 'id-ID';
-        
-        // Pengaturan kecepatan & nada yang lebih halus, ramah, dan tidak melengking/lebay
-        u.rate = 0.90;   // Tempo santai dan jelas
-        u.pitch = 0.97;  // Nada hangat, tidak cempreng/robotik
-        u.volume = 0.95;
+        u.rate = 0.92;
+        u.pitch = 0.98;
+        u.volume = 1.0;
 
         let vId = voiceTerbaikCache || pilihSuaraTerbaik();
         if (vId) u.voice = vId;
@@ -122,7 +123,30 @@
 
         u.onend = () => hentikanSuaraEnggang();
         u.onerror = () => hentikanSuaraEnggang();
-        window.speechSynthesis.speak(u);
+
+        window.utteranceAktifEnggang = u;
+        
+        // Jeda mikro 50ms mencegah bug cancel-speak beruntun di Microsoft Edge
+        setTimeout(() => {
+            window.speechSynthesis.speak(u);
+        }, 50);
+    }
+
+    function putarSuaraLokal(teks, targetImgId) {
+        let teksNatural = teks
+            .replace(/!/g, '.')
+            .replace(/,/g, ', ');
+
+        // Jika di Edge/Chrome daftar suara belum termuat saat klik pertama, tunggu sebentar
+        if ('speechSynthesis' in window && window.speechSynthesis.getVoices().length === 0) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                pilihSuaraTerbaik();
+                eksekusiSpeakEdgeSafe(teksNatural, targetImgId);
+                window.speechSynthesis.onvoiceschanged = pilihSuaraTerbaik;
+            };
+        } else {
+            eksekusiSpeakEdgeSafe(teksNatural, targetImgId);
+        }
     }
 
     function suarakanSiEnggang(teksInput, targetImgId = 'maskot-beranda-img') {
@@ -134,14 +158,12 @@
             .replace(/[\u{1F600}-\u{1F6FF}🦜🌴🏔️✨🌿ðŸŒ¿]/gu, '')
             .trim();
 
-        // Deteksi otomatis: jika dibuka di GitHub Pages (statis), langsung pakai suara smooth tanpa error 404 tts.php
-        const isGitHubPages = window.location.hostname.includes('github.io');
-        if (isGitHubPages) {
+        const isCloudHost = window.location.hostname.includes('github.io') || window.location.hostname.includes('vercel.app');
+        if (isCloudHost) {
             putarSuaraLokal(teksBersih, targetImgId);
             return;
         }
 
-        // Jika di server PHP (localhost/hosting), coba tts.php dulu, lalu fallback halus ke browser
         audioMaskotGlobal.src = "tts.php?q=" + encodeURIComponent(teksBersih.substring(0, 190));
         let imgEl = document.getElementById(targetImgId);
         if (imgEl) imgEl.classList.add('maskot-berbicara');
@@ -172,7 +194,7 @@
         bacaTeksEnggangBeranda();
     }
 
-    if (window.speechSynthesis) {
+    if ('speechSynthesis' in window) {
         pilihSuaraTerbaik();
         window.speechSynthesis.onvoiceschanged = pilihSuaraTerbaik;
     }
